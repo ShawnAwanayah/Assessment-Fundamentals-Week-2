@@ -5,11 +5,10 @@ plugins: platformdirs-4.13.3
 collected 9 items / 2 errors
 
 !!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
-============================== 2 errors in 0.13s ===============================
+============================== 2 errors in 0.18s ===============================
 ************* Module task_one
 Level-1/task_one.py:23:0: C0301: Line too long (134/100) (line-too-long)
 Level-1/task_one.py:1:0: C0114: Missing module docstring (missing-module-docstring)
-Level-1/task_one.py:8:4: W0102: Dangerous default value [] as argument (dangerous-default-value)
 Level-1/task_one.py:19:8: R1720: Unnecessary "elif" after "raise", replace only that "elif" with "if" (no-else-raise)
 Level-1/task_one.py:48:34: W0622: Redefining built-in 'type' (redefined-builtin)
 Level-1/task_one.py:45:0: R0903: Too few public methods (0/2) (too-few-public-methods)
@@ -32,5 +31,5 @@ Level-3/task_three.py:35:23: W0621: Redefining name 'quiz' from outer scope (lin
 Level-3/task_three.py:33:0: R0903: Too few public methods (0/2) (too-few-public-methods)
 
 ------------------------------------------------------------------
-Your code has been rated at 5.00/10 (previous run: 5.00/10, +0.00)
+Your code has been rated at 5.14/10 (previous run: 5.14/10, +0.00)
 
