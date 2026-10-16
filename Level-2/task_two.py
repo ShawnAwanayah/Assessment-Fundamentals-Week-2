@@ -30,7 +30,7 @@ class Trainee:
         return age
 
     def add_assessment(self, assessment: Assessment) -> None:
-        """ Adds an assessment and its details to a Trainee's
+        """ Adds an assessment to a Trainee's
         list of completed assessment"""
         if not isinstance(assessment, Assessment):
             raise TypeError("This is not an assessment")
@@ -45,7 +45,7 @@ class Trainee:
         raise ValueError("There is no assessment with this name")
 
     def get_assessment_of_type(self, type: str) -> list[Assessment]:
-        """ """
+        """ Returns a list if a specific type of assessment"""
         type_exams = {"multiple-choice": MultipleChoiceAssessment,
                       'technical': TechnicalAssessment,
                       'presentation': PresentationAssessment}
@@ -58,7 +58,7 @@ class Trainee:
 
 
 class Assessment:
-    """ Certain type of exam for a subject"""
+    """ Exam results for a subject"""
 
     def __init__(self, name: str, type: str, score: float):
         """ Constructor function initialising the name of an assessment,
@@ -66,8 +66,6 @@ class Assessment:
         self.name = name
         self.type = type
         self.score = score
-        # if self.type.lower() not in ["multiple-choice", 'technical', 'presentation']:
-        #    raise ValueError("Not an assessment in the curriculum")
         if not 0 <= self.score <= 100:
             raise ValueError("Not a valid score")
 
@@ -78,7 +76,7 @@ class Assessment:
 
 
 class MultipleChoiceAssessment(Assessment):
-    """Multiple choice assessment for a topic """
+    """Multiple choice assessment results for a topic """
 
     def __init__(self, name, score):
         """Constructor function initialises the name and score
@@ -87,13 +85,13 @@ class MultipleChoiceAssessment(Assessment):
         super().__init__(name, type, score)
 
     def calculate_score(self):
-        """Caluculates the score of an assessment,
+        """Caluculates the core of an assessment,
         weighted for multiple choice assessment"""
         return super().calculate_score() * 0.7
 
 
 class TechnicalAssessment(Assessment):
-    """ Technical assessment for a topic """
+    """ Technical assessment results for a topic """
 
     def __init__(self, name, score):
         """ Constructor function initialises the name and score
@@ -103,7 +101,7 @@ class TechnicalAssessment(Assessment):
 
 
 class PresentationAssessment(Assessment):
-    """ Presentation assessment for a topic"""
+    """ Presentation assessment results for a topic"""
 
     def __init__(self, name, score):
         """ Constructor function initialises the name and score
@@ -112,7 +110,7 @@ class PresentationAssessment(Assessment):
         super().__init__(name, type, score)
 
     def calculate_score(self):
-        ''' Caluculates the score of an assessment,
+        ''' Caluculates the core of an assessment,
         weighted for presentation assessment'''
         return super().calculate_score() * 0.6
 
