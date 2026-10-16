@@ -72,36 +72,48 @@ class Assessment:
             raise ValueError("Not a valid score")
 
     def calculate_score(self):
+        ''' Returns the score to help calculate the different
+        weighted scores for the types of assessment'''
         return self.score
 
 
 class MultipleChoiceAssessment(Assessment):
-    """"""
+    """Multiple choice assessment for a topic """
 
     def __init__(self, name, score):
-        """"""
+        """Constructor function initialises the name and score
+        of the assessment from the super class Assessment
+        for multiple choice assessments"""
         super().__init__(name, type, score)
 
     def calculate_score(self):
+        """Caluculates the core of an assessment,
+        weighted for multiple choice assessment"""
         return super().calculate_score() * 0.7
 
 
 class TechnicalAssessment(Assessment):
-    """ """
+    """ Technical assessment for a topic """
 
     def __init__(self, name, score):
-        """ """
+        """ Constructor function initialises the name and score
+        of the assessment from the super class Assessment
+        for technical assessments"""
         super().__init__(name, type, score)
 
 
 class PresentationAssessment(Assessment):
-    """ """
+    """ Presentation assessment for a topic"""
 
     def __init__(self, name, score):
-        """ """
+        """ Constructor function initialises the name and score
+        of the assessment from the super class Assessment
+        for presentation assessments"""
         super().__init__(name, type, score)
 
     def calculate_score(self):
+        ''' Caluculates the core of an assessment,
+        weighted for presentation assessment'''
         return super().calculate_score() * 0.6
 
 
