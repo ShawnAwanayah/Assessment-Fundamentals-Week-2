@@ -87,7 +87,7 @@ class MultipleChoiceAssessment(Assessment):
         super().__init__(name, type, score)
 
     def calculate_score(self):
-        """Caluculates the core of an assessment,
+        """Caluculates the score of an assessment,
         weighted for multiple choice assessment"""
         return super().calculate_score() * 0.7
 
@@ -112,7 +112,7 @@ class PresentationAssessment(Assessment):
         super().__init__(name, type, score)
 
     def calculate_score(self):
-        ''' Caluculates the core of an assessment,
+        ''' Caluculates the score of an assessment,
         weighted for presentation assessment'''
         return super().calculate_score() * 0.6
 
