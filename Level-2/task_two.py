@@ -46,14 +46,15 @@ class Trainee:
 
     def get_assessment_of_type(self, type: str) -> list[Assessment]:
         """ """
-        type_exams = []
+        type_exams = {"multiple-choice": MultipleChoiceAssessment,
+                      'technical': TechnicalAssessment,
+                      'presentation': PresentationAssessment}
+        num_exams = []
+        assessment_type = type_exams[type]
         for exam in self.assessments:
-            if exam.type == type.lower():
-                type_exams.append(exam.type)
-        if len(type_exams) == 0:
-            raise ValueError(
-                f"{self.name} has not done any {type.lower()} exams.")
-        return type_exams
+            if isinstance(exam, assessment_type):
+                num_exams.append(exam)
+        return num_exams
 
 
 class Assessment:
@@ -105,14 +106,11 @@ class PresentationAssessment(Assessment):
 
 
 if __name__ == "__main__":
-    trainee = Trainee("Sigma", "trainee@sigmalabs.co.uk", date(1990, 1, 1))
-    print(trainee)
-    print(trainee.get_age())
-    trainee.add_assessment(MultipleChoiceAssessment(
-        "Python Basics", 90.1))
-    trainee.add_assessment(TechnicalAssessment(
-        "Python Data Structures", 67.4))
-    trainee.add_assessment(MultipleChoiceAssessment("Python OOP", 34.3))
-    print(trainee.get_assessment("Python Basics"))
-    print(trainee.get_assessment("Python Data Structures"))
-    print(trainee.get_assessment("Python OOP"))
+    trainee = Trainee("Sigma", "test", date.today())
+    assessment1 = MultipleChoiceAssessment("Python Basics", 20)
+    assessment2 = PresentationAssessment("Python Basics", 20)
+    assessment3 = MultipleChoiceAssessment("Python Basics", 20)
+    trainee.add_assessment(assessment1)
+    trainee.add_assessment(assessment2)
+    trainee.add_assessment(assessment3)
+    print(len(trainee.get_assessment_of_type("multiple-choice")))
