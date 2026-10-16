@@ -8,7 +8,7 @@ Level-1/test_one_task.py .........                                       [ 37%]
 Level-2/test_two_task.py .......                                         [ 66%]
 Level-3/test_three_task.py ........                                      [100%]
 
-============================== 24 passed in 0.04s ==============================
+============================== 24 passed in 0.05s ==============================
 ************* Module task_one
 Level-1/task_one.py:23:0: C0301: Line too long (134/100) (line-too-long)
 Level-1/task_one.py:1:0: C0114: Missing module docstring (missing-module-docstring)
@@ -29,20 +29,19 @@ Level-2/task_two.py:107:0: R0903: Too few public methods (1/2) (too-few-public-m
 Level-3/task_three.py:24:0: C0301: Line too long (134/100) (line-too-long)
 Level-3/task_three.py:1:0: C0114: Missing module docstring (missing-module-docstring)
 Level-3/task_three.py:20:8: R1720: Unnecessary "elif" after "raise", replace only that "elif" with "if" (no-else-raise)
-Level-3/task_three.py:47:4: C0112: Empty method docstring (empty-docstring)
-Level-3/task_three.py:47:37: W0622: Redefining built-in 'type' (redefined-builtin)
-Level-3/task_three.py:63:34: W0622: Redefining built-in 'type' (redefined-builtin)
-Level-3/task_three.py:60:0: R0903: Too few public methods (1/2) (too-few-public-methods)
-Level-3/task_three.py:78:0: R0903: Too few public methods (1/2) (too-few-public-methods)
-Level-3/task_three.py:93:0: R0903: Too few public methods (1/2) (too-few-public-methods)
-Level-3/task_three.py:103:0: R0903: Too few public methods (1/2) (too-few-public-methods)
-Level-3/task_three.py:118:0: R0903: Too few public methods (0/2) (too-few-public-methods)
-Level-3/task_three.py:132:61: W0622: Redefining built-in 'type' (redefined-builtin)
-Level-3/task_three.py:129:0: R0903: Too few public methods (0/2) (too-few-public-methods)
-Level-3/task_three.py:157:12: W0702: No exception type(s) specified (bare-except)
-Level-3/task_three.py:158:16: W0127: Assigning the same variable 'points' to itself (self-assigning-variable)
-Level-3/task_three.py:166:4: R1710: Either all return statements in a function should return an expression, or none of them should. (inconsistent-return-statements)
+Level-3/task_three.py:49:37: W0622: Redefining built-in 'type' (redefined-builtin)
+Level-3/task_three.py:67:34: W0622: Redefining built-in 'type' (redefined-builtin)
+Level-3/task_three.py:64:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+Level-3/task_three.py:82:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+Level-3/task_three.py:97:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+Level-3/task_three.py:107:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+Level-3/task_three.py:122:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+Level-3/task_three.py:136:61: W0622: Redefining built-in 'type' (redefined-builtin)
+Level-3/task_three.py:142:8: R1720: Unnecessary "elif" after "raise", replace only that "elif" with "if" (no-else-raise)
+Level-3/task_three.py:133:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+Level-3/task_three.py:165:12: W0702: No exception type(s) specified (bare-except)
+Level-3/task_three.py:166:16: W0127: Assigning the same variable 'points' to itself (self-assigning-variable)
 
 ------------------------------------------------------------------
-Your code has been rated at 8.53/10 (previous run: 8.53/10, +0.00)
+Your code has been rated at 8.64/10 (previous run: 8.64/10, +0.00)
 
