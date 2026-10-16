@@ -30,7 +30,7 @@ class Trainee:
         return age
 
     def add_assessment(self, assessment: Assessment) -> None:
-        """ Adds an assessment and its details to a Trainee's
+        """ Adds an assessment to a Trainee's
         list of completed assessment"""
         if not isinstance(assessment, Assessment):
             raise TypeError("This is not an assessment")
@@ -39,13 +39,17 @@ class Trainee:
     def get_assessment(self, name: str) -> Assessment:
         """Gets an assessment from the Trainee's list
          of completed assessments"""
+        if not isinstance(name, str):
+            raise TypeError("The name must be in a string")
         for exam in self.assessments:
             if exam.name.lower() == name.lower():
                 return exam
         raise ValueError("There is no assessment with this name")
 
     def get_assessment_of_type(self, type: str) -> list[Assessment]:
-        """ """
+        """ Returns a list if a specific type of assessment"""
+        if not isinstance(type, str):
+            raise TypeError("The type must be in a string")
         type_exams = {"multiple-choice": MultipleChoiceAssessment,
                       'technical': TechnicalAssessment,
                       'presentation': PresentationAssessment}
@@ -58,7 +62,7 @@ class Trainee:
 
 
 class Assessment:
-    """ Certain type of exam for a subject"""
+    """ Exam results for a subject"""
 
     def __init__(self, name: str, type: str, score: float):
         """ Constructor function initialising the name of an assessment,
@@ -76,7 +80,7 @@ class Assessment:
 
 
 class MultipleChoiceAssessment(Assessment):
-    """Multiple choice assessment for a topic """
+    """Multiple choice assessment results for a topic """
 
     def __init__(self, name, score):
         """Constructor function initialises the name and score
@@ -85,13 +89,13 @@ class MultipleChoiceAssessment(Assessment):
         super().__init__(name, type, score)
 
     def calculate_score(self):
-        """Caluculates the core of an assessment,
+        """Caluculates the score of an assessment,
         weighted for multiple choice assessment"""
         return super().calculate_score() * 0.7
 
 
 class TechnicalAssessment(Assessment):
-    """ Technical assessment for a topic """
+    """ Technical assessment results for a topic """
 
     def __init__(self, name, score):
         """ Constructor function initialises the name and score
@@ -101,7 +105,7 @@ class TechnicalAssessment(Assessment):
 
 
 class PresentationAssessment(Assessment):
-    """ Presentation assessment for a topic"""
+    """ Presentation assessment results for a topic"""
 
     def __init__(self, name, score):
         """ Constructor function initialises the name and score
@@ -110,7 +114,7 @@ class PresentationAssessment(Assessment):
         super().__init__(name, type, score)
 
     def calculate_score(self):
-        ''' Caluculates the core of an assessment,
+        ''' Caluculates the score of an assessment,
         weighted for presentation assessment'''
         return super().calculate_score() * 0.6
 
@@ -137,6 +141,8 @@ class Quiz:
         self.type = type
         if not 0 <= len(questions) <= 100:
             raise ValueError("Can not process this number of questions")
+        elif not all(isinstance(query, Question) for query in questions):
+            raise TypeError('All questions should be from the class Question')
 
 
 class Marking:
@@ -145,6 +151,8 @@ class Marking:
     def __init__(self, quiz: Quiz) -> None:
         ''' Constructor function to initialise the quiz'''
         self._quiz = quiz
+        if not isinstance(self._quiz, Quiz):
+            raise TypeError("The quiz should be from the class Quiz")
 
     def mark(self) -> int:
         """ Returns the score of a quiz as an integer percentage"""
@@ -170,3 +178,4 @@ class Marking:
                       'presentation': PresentationAssessment}
         if self._quiz.type in type_exams:
             return type_exams[self._quiz.type](self._quiz.name, self.mark())
+        raise KeyError("This is not a type of exam")
