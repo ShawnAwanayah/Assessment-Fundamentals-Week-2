@@ -39,6 +39,8 @@ class Trainee:
     def get_assessment(self, name: str) -> Assessment:
         """Gets an assessment from the Trainee's list
          of completed assessments"""
+        if not isinstance(name, str):
+            raise TypeError("The name must be in a string")
         for exam in self.assessments:
             if exam.name.lower() == name.lower():
                 return exam
@@ -46,6 +48,8 @@ class Trainee:
 
     def get_assessment_of_type(self, type: str) -> list[Assessment]:
         """ Returns a list if a specific type of assessment"""
+        if not isinstance(type, str):
+            raise TypeError("The type must be in a string")
         type_exams = {"multiple-choice": MultipleChoiceAssessment,
                       'technical': TechnicalAssessment,
                       'presentation': PresentationAssessment}
@@ -58,7 +62,7 @@ class Trainee:
 
 
 class Assessment:
-    """ Exam results for a topic"""
+    """ Exam results for a subject"""
 
     def __init__(self, name: str, type: str, score: float):
         """ Constructor function initialising the name of an assessment,
@@ -113,14 +117,3 @@ class PresentationAssessment(Assessment):
         ''' Caluculates the score of an assessment,
         weighted for presentation assessment'''
         return super().calculate_score() * 0.6
-
-
-if __name__ == "__main__":
-    trainee = Trainee("Sigma", "test", date.today())
-    assessment1 = MultipleChoiceAssessment("Python Basics", 20)
-    assessment2 = PresentationAssessment("Python Basics", 20)
-    assessment3 = MultipleChoiceAssessment("Python Basics", 20)
-    trainee.add_assessment(assessment1)
-    trainee.add_assessment(assessment2)
-    trainee.add_assessment(assessment3)
-    print(len(trainee.get_assessment_of_type("multiple-choice")))
