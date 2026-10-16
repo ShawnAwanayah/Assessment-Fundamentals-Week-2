@@ -5,7 +5,7 @@ today = date.today()
 class Trainee:
     """Individual on the graduate programme"""
 
-    def __init__(self, name: str, email: str, d_o_b: date, assessments=[]):
+    def __init__(self, name: str, email: str, d_o_b: date, assessments=None):
         """ Constructor function initialisng the name, email,
          date of birth and assessments completed for a trainee"""
         self.name = name
