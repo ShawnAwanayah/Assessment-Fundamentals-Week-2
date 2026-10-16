@@ -2,10 +2,13 @@
 platform linux -- Python 3.14.8, pytest-9.1.1, pluggy-1.7.0
 rootdir: /home/runner/work/Assessment-Fundamentals-Week-2/Assessment-Fundamentals-Week-2
 plugins: platformdirs-4.13.3
-collected 16 items / 1 error
+collected 24 items
 
-!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-=============================== 1 error in 0.08s ===============================
+Level-1/test_one_task.py .........                                       [ 37%]
+Level-2/test_two_task.py .......                                         [ 66%]
+Level-3/test_three_task.py ........                                      [100%]
+
+============================== 24 passed in 0.05s ==============================
 ************* Module task_one
 Level-1/task_one.py:23:0: C0301: Line too long (134/100) (line-too-long)
 Level-1/task_one.py:1:0: C0114: Missing module docstring (missing-module-docstring)
@@ -24,17 +27,27 @@ Level-2/task_two.py:80:0: R0903: Too few public methods (1/2) (too-few-public-me
 Level-2/task_two.py:95:0: R0903: Too few public methods (1/2) (too-few-public-methods)
 Level-2/task_two.py:105:0: R0903: Too few public methods (1/2) (too-few-public-methods)
 ************* Module task_three
+Level-3/task_three.py:24:0: C0301: Line too long (134/100) (line-too-long)
 Level-3/task_three.py:1:0: C0114: Missing module docstring (missing-module-docstring)
-Level-3/task_three.py:17:0: C0115: Missing class docstring (missing-class-docstring)
-Level-3/task_three.py:17:0: R0903: Too few public methods (0/2) (too-few-public-methods)
-Level-3/task_three.py:25:0: C0115: Missing class docstring (missing-class-docstring)
-Level-3/task_three.py:27:23: W0621: Redefining name 'questions' from outer scope (line 41) (redefined-outer-name)
-Level-3/task_three.py:27:51: W0622: Redefining built-in 'type' (redefined-builtin)
-Level-3/task_three.py:25:0: R0903: Too few public methods (0/2) (too-few-public-methods)
-Level-3/task_three.py:33:0: C0115: Missing class docstring (missing-class-docstring)
-Level-3/task_three.py:35:23: W0621: Redefining name 'quiz' from outer scope (line 48) (redefined-outer-name)
-Level-3/task_three.py:33:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+Level-3/task_three.py:20:8: R1720: Unnecessary "elif" after "raise", replace only that "elif" with "if" (no-else-raise)
+Level-3/task_three.py:47:4: C0112: Empty method docstring (empty-docstring)
+Level-3/task_three.py:47:37: W0622: Redefining built-in 'type' (redefined-builtin)
+Level-3/task_three.py:63:34: W0622: Redefining built-in 'type' (redefined-builtin)
+Level-3/task_three.py:60:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+Level-3/task_three.py:80:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+Level-3/task_three.py:95:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+Level-3/task_three.py:105:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+Level-3/task_three.py:120:0: C0112: Empty class docstring (empty-docstring)
+Level-3/task_three.py:120:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+Level-3/task_three.py:130:0: C0112: Empty class docstring (empty-docstring)
+Level-3/task_three.py:133:23: W0621: Redefining name 'questions' from outer scope (line 174) (redefined-outer-name)
+Level-3/task_three.py:133:51: W0622: Redefining built-in 'type' (redefined-builtin)
+Level-3/task_three.py:130:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+Level-3/task_three.py:142:0: C0112: Empty class docstring (empty-docstring)
+Level-3/task_three.py:145:23: W0621: Redefining name 'quiz' from outer scope (line 181) (redefined-outer-name)
+Level-3/task_three.py:152:8: W0621: Redefining name 'questions' from outer scope (line 174) (redefined-outer-name)
+Level-3/task_three.py:163:4: R1710: Either all return statements in a function should return an expression, or none of them should. (inconsistent-return-statements)
 
 ------------------------------------------------------------------
-Your code has been rated at 8.11/10 (previous run: 8.11/10, +0.00)
+Your code has been rated at 8.35/10 (previous run: 8.35/10, +0.00)
 
