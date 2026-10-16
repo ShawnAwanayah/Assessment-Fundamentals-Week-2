@@ -66,8 +66,6 @@ class Assessment:
         self.name = name
         self.type = type
         self.score = score
-        # if self.type.lower() not in ["multiple-choice", 'technical', 'presentation']:
-        #    raise ValueError("Not an assessment in the curriculum")
         if not 0 <= self.score <= 100:
             raise ValueError("Not a valid score")
 
@@ -118,20 +116,22 @@ class PresentationAssessment(Assessment):
 
 
 class Question:
-    ''' '''
+    ''' Class containing questions and answers'''
 
     def __init__(self, question: str, chosen_answer: str, correct_answer: str):
-        ''' '''
+        """Constructor function initialising a question, a player's
+        chosen answer and the correct answer"""
         self.question = question
         self.chosen_answer = chosen_answer
         self.correct_answer = correct_answer
 
 
 class Quiz:
-    ''' '''
+    '''Class consisting of a list of Questions '''
 
-    def __init__(self, questions: list, name: str, type: str):
-        ''' '''
+    def __init__(self, questions: list[Question], name: str, type: str):
+        """Constructor function initialising a list of questions, the 
+        quiz's name and the type of quiz """
         self.questions = questions
         self.name = name
         self.type = type
@@ -140,19 +140,22 @@ class Quiz:
 
 
 class Marking:
-    ''' '''
+    ''' Class to calculate the score from each quiz'''
 
     def __init__(self, quiz: Quiz) -> None:
-        ''' '''
+        ''' Constructor function to initialise the quiz'''
         self._quiz = quiz
 
     def mark(self) -> int:
-        """ Returns the score of the assessment as a integer"""
+        """ Returns the score of a quiz as an integer percentage"""
         points = 0
         questions = 0
         for answer in self._quiz.questions:
-            if answer.chosen_answer == answer.correct_answer:
-                points += 1
+            try:
+                if answer.chosen_answer.lower() == answer.correct_answer.lower():
+                    points += 1
+            except:
+                points = points
             questions += 1
         if questions == 0:
             score = 0
@@ -167,20 +170,3 @@ class Marking:
                       'presentation': PresentationAssessment}
         if self._quiz.type in type_exams:
             return type_exams[self._quiz.type](self._quiz.name, self.mark())
-
-
-if __name__ == "__main__":
-    # Example questions and quiz
-    questions = [
-        Question("What is 1 + 1? A:2 B:4 C:5 D:8", "A", "A"),
-        Question("What is 2 + 2? A:2 B:4 C:5 D:8", "B", "B"),
-        Question("What is 3 + 3? A:2 B:4 C:6 D:8", "C", "C"),
-        Question("What is 4 + 4? A:2 B:4 C:5 D:8", "D", "D"),
-        Question("What is 5 + 5? A:10 B:4 C:5 D:8", "A", "A"),
-    ]
-    quiz = Quiz(questions, "Maths Quiz", "multiple-choice")
-    marking = Marking(quiz)
-    print(marking.mark())
-    marking.generate_assessment()
-
-    # Add an implementation for the Marking class below to test your code
