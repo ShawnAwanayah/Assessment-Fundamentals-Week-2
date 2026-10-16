@@ -8,7 +8,7 @@ Level-1/test_one_task.py .........                                       [ 37%]
 Level-2/test_two_task.py .......                                         [ 66%]
 Level-3/test_three_task.py ........                                      [100%]
 
-============================== 24 passed in 0.05s ==============================
+============================== 24 passed in 0.04s ==============================
 ************* Module task_one
 Level-1/task_one.py:23:0: C0301: Line too long (134/100) (line-too-long)
 Level-1/task_one.py:1:0: C0114: Missing module docstring (missing-module-docstring)
@@ -19,12 +19,12 @@ Level-1/task_one.py:45:0: R0903: Too few public methods (0/2) (too-few-public-me
 Level-2/task_two.py:24:0: C0301: Line too long (134/100) (line-too-long)
 Level-2/task_two.py:1:0: C0114: Missing module docstring (missing-module-docstring)
 Level-2/task_two.py:20:8: R1720: Unnecessary "elif" after "raise", replace only that "elif" with "if" (no-else-raise)
-Level-2/task_two.py:47:37: W0622: Redefining built-in 'type' (redefined-builtin)
-Level-2/task_two.py:63:34: W0622: Redefining built-in 'type' (redefined-builtin)
-Level-2/task_two.py:60:0: R0903: Too few public methods (1/2) (too-few-public-methods)
-Level-2/task_two.py:78:0: R0903: Too few public methods (1/2) (too-few-public-methods)
-Level-2/task_two.py:93:0: R0903: Too few public methods (1/2) (too-few-public-methods)
-Level-2/task_two.py:103:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+Level-2/task_two.py:49:37: W0622: Redefining built-in 'type' (redefined-builtin)
+Level-2/task_two.py:67:34: W0622: Redefining built-in 'type' (redefined-builtin)
+Level-2/task_two.py:64:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+Level-2/task_two.py:82:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+Level-2/task_two.py:97:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+Level-2/task_two.py:107:0: R0903: Too few public methods (1/2) (too-few-public-methods)
 ************* Module task_three
 Level-3/task_three.py:24:0: C0301: Line too long (134/100) (line-too-long)
 Level-3/task_three.py:1:0: C0114: Missing module docstring (missing-module-docstring)
@@ -44,5 +44,5 @@ Level-3/task_three.py:158:16: W0127: Assigning the same variable 'points' to its
 Level-3/task_three.py:166:4: R1710: Either all return statements in a function should return an expression, or none of them should. (inconsistent-return-statements)
 
 ------------------------------------------------------------------
-Your code has been rated at 8.56/10 (previous run: 8.56/10, +0.00)
+Your code has been rated at 8.53/10 (previous run: 8.53/10, +0.00)
 
