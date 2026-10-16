@@ -29,7 +29,7 @@ class Trainee:
         return age
 
     def add_assessment(self, assessment: Assessment) -> None:
-        """ Adds an assessment and its details to a Trainee's
+        """ Adds an assessment to a Trainee's
         list of completed assessment"""
         self.assessments.append(assessment)
 
@@ -43,7 +43,7 @@ class Trainee:
 
 
 class Assessment:
-    """ Certain type of exam for a subject"""
+    """ Exam results for a subject"""
 
     def __init__(self, name: str, type: str, score: float):
         """ Constructor function initialising the name of an assessment,
